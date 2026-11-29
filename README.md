@@ -18,6 +18,17 @@ A custom command environment for Termux, featuring FRL Lang and FRL System Check
    or through our website
    
    https://fairelatharizsasmita-hue.github.io/Cmdsfrl/
+
+    or with curl (we never test this)
+
+    original
+
+       curl -L https://raw.githubusercontent.com/fairelatharizsasmita-hue/Cmdsfrl/main/install.sh | bash
+
+   serverless
+
+       curl -L https://raw.githubusercontent.com/fairelatharizsasmita-hue/Cmdsfrl/main/install.sh | bash -s V.1.4.serverless
+
 3. Tap release.
 4. pick your versions.
 5. Download the ZIP.
