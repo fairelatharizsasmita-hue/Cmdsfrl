@@ -19,7 +19,7 @@ A custom command environment for Termux, featuring FRL Lang and FRL System Check
    
    https://fairelatharizsasmita-hue.github.io/Cmdsfrl/
 
-    or with curl (we never test this)
+    or with curl (we never test this, after the download was done you dont need to do other step)
 
     original
 
