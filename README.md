@@ -109,7 +109,5 @@ https://fairelatharizsasmita-hue.github.io/Cmdsfrl/
 
 ## Bonus
 
-(yes i ask chatgpt for ts)
-
 ![copilot_reaction](copilot_reaction.jpg)
 
