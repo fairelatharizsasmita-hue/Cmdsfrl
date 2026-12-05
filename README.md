@@ -2,6 +2,8 @@
 
 A custom command environment for Termux, featuring FRL Lang and FRL System Check.
 
+![screenshot](Screenshot_20261129-071909_Termux.jpg)
+
 ## Requirements
 
 - Android device
