@@ -1,0 +1,330 @@
+#!/data/data/com.termux/files/usr/bin/python
+import system_monitor
+import time
+import os
+import json
+import urllib.request
+import subprocess
+import frl_lang
+config_file = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    "cmdsfrl_config.json"
+)
+
+apps_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "apps")
+
+def load_config():
+    try:
+        with open(config_file, "r") as file:
+            data = json.load(file)
+    except (FileNotFoundError, ValueError):
+        return {}
+    if isinstance(data, dict):
+        return data
+    if isinstance(data, (int, float)):
+        return {"loads": data}
+    return {}
+def save_config(config):
+    with open(config_file, "w") as file:
+        json.dump(config, file)
+def edit(path):
+    try:
+        with open(path, "a", encoding="utf-8") as file:
+            print("=== FRL File Editor Alpha 0.1 ===")
+            print("type your text, ext() to finish")
+            while True:
+                line = input()
+                if line == "ext()":
+                    break
+                file.write(line + "\n")
+    except OSError:
+        print("can't open that file")
+STORE = "https://raw.githubusercontent.com/fairelatharizsasmita-hue/frl-store/main/"
+
+def store():
+    try:
+        with urllib.request.urlopen(STORE + "list.txt", timeout=10) as r:
+            lines = r.read().decode("utf-8").splitlines()
+    except (OSError, ValueError):
+        print("can't reach the store")
+        return
+    names = [n.strip() for n in lines if n.strip().endswith(".frl")]
+    if not names:
+        print("the store is empty")
+        return
+    for number, app in enumerate(names, 1):
+        print(f"{number}={app}")
+    choice = input("download: ").strip()
+    if choice.isdigit() and 1 <= int(choice) <= len(names):
+        app = names[int(choice) - 1]
+        if "/" in app or "\\" in app or ".." in app:
+            print("bad app name")
+            return
+        try:
+            with urllib.request.urlopen(STORE + "apps/" + app, timeout=10) as r:
+                data = r.read()
+            os.makedirs(apps_dir, exist_ok=True)
+            with open(os.path.join(apps_dir, app), "wb") as file:
+                file.write(data)
+            print("installed", app)
+        except (OSError, ValueError):
+            print("download failed")
+    else:
+        print("not an app")
+def menu():
+	config = load_config()
+	loads = config.get("loads", 1.0)
+	if "name" not in config:
+		os.system("clear")
+		name = input("Hello, Thanks for installing cmdsfrl, So whats your name?: ").strip()
+		config["name"] = name or "Users"
+		save_config(config)
+	while True:
+		os.system("clear")
+		print("FRL@:loading os...")
+		time.sleep(loads)
+		print("FRL@: loading terminal...")
+		time.sleep(loads)
+		print("FRL@: loaded please wait a second")
+		time.sleep(loads)
+		userss = config.get("name")
+		print("welcome back", userss)
+		time.sleep(loads)
+		os.system("clear")
+		print("—————————————————————————————————")
+		print("|	CMDSFRL.GUI             |")
+		print("|	ALPHA 1.50              |")
+		print("|	OS:FRL@OS             	|")
+		print("—————————————————————————————————")
+		print("user : ", userss)
+		print("")
+		print("1=update")
+		print("2=python")
+		print("3=acode")
+		print("4=vscode")
+		print("5=more info")
+		print("6=system update")
+		print("7=system monitor check")
+		print("8=Frl lang")
+		print("9=file editor")
+		print("10=FRL Terminal")
+		print("11=Frl app store")
+		print("12=home app")
+		print("13=settings")
+		print("0=exit")
+		pilih = input("\nFrl@os: =》").strip()
+		if pilih == "1":
+			subprocess.run(["pkg", "update"])
+			subprocess.run(["pkg", "upgrade", "-y"])
+		elif pilih == "2":
+			subprocess.run("python")
+		elif pilih == "3":
+			subprocess.run("acodeX-server")
+		elif pilih == "4":
+			subprocess.run("code-server")
+		elif pilih == "5":
+#			print("###########      ###               ###   ######  ######  ######  #########   #")
+#			print("#                #  #              # #   #     # #       #       #       #   #")
+#			print("#                #   #            #  #   #     #  #      #       #       #   #")
+#			print("#                #    #          #   #   #     #   #     ######  #      #    #")
+#			print("#                #     #        #    #   #     #    #    #       #######     #")
+#			print("#                #      #      #     #   #     #     ##  #       ##          #")
+#			print("#                #       #    #      #   #     #      #  #       # #         #")
+#			print("#                #        #  #       #   #     #     #   #       #  #        #")
+#			print("###########      #         ##        #   #####    # #    #       #   #       ########")
+			print("APP:termux DEV:Athariz21 ")
+		elif pilih == "6":
+			print("1=Continue")
+			print("2=cancel")
+			milih = input("》")
+			if milih == "1":
+				print("updating please wait")
+				time.sleep(1)
+				print("updating os...	[ok]")
+				time.sleep(1)
+				print("updating terminal...	[ok]")
+				time.sleep(2)
+				print("Done...")
+				time.sleep(1)
+				print("oh yeah this did nothing so uhh 👍")
+				time.sleep(0.5)
+			elif milih == "2":
+				print("update cancelled")
+			else:
+				print("fatal error")
+				break
+		elif pilih == "7":
+			system_monitor.system_check()
+		elif pilih == "8":
+			frl_lang.run()
+		elif pilih == "9":
+			print("edit it using?")
+			print("1=nano")
+			print("2=FRL File Editor (alpha)")
+			editing = input(">》")
+			if editing == "1":
+				filename = input("file name: ")
+				print("opening nano and opening ", filename)
+				time.sleep(0.5)
+				subprocess.run(["nano", filename])
+			elif editing == "2":
+				filenames = input("file name: ")
+				print("opening FRL File Editor")
+				time.sleep(0.5)
+				os.system("clear")
+				edit(filenames)
+			else:
+				print("error im to lazy to wrote a code error gng")
+		elif pilih == "13":
+			print("1=loading on boot")
+			print("2=change username")
+			print("3=add customs .frl apps to home apps")
+			load = input("~》")
+			if load == "1":
+				print("1= 1 second")
+				print("2= 2 second")
+				print("3= 0,5 second")
+				print("4= disable")
+				picks = input("~} ")
+				if picks == "1":
+					loads = 1
+					config["loads"] = loads
+					save_config(config)
+				elif picks == "2":
+					loads = 2
+					config["loads"] = loads
+					save_config(config)
+				elif picks == "3":
+					loads = 0.5
+					config["loads"] = loads
+					save_config(config)
+				elif picks == "4":
+					loads = 0
+					config["loads"] = loads
+					save_config(config)
+				else:
+					print("an error has occured")
+			elif load == "2":
+				config.get("name")
+				new_name = input("what are you change it to?: ").strip()
+				if new_name == "":
+					name = "Users"
+					config["name"] = name
+					save_config(config)
+				else:
+					name = new_name
+					config["name"] = new_name
+					save_config(config)
+			elif load == "3":
+				files = input("file name: ")
+				subprocess.run(["cp", files, apps_dir])
+			else:
+				print("well an error")
+		elif pilih == "10":
+			print("loading terminal...")
+			time.sleep(0.5)
+			os.system("clear")
+			print("=== FRL Terminal ===")
+			print("type ext() to exit")
+			while True:
+				cmd = input("FRL@os: ~$> ")
+				if cmd == "ext()":
+					break
+				elif cmd == "cmdsfrl":
+					multi = input("do you want to enter the cmdsfrl multiverse? [y] [n]: ")
+					if multi == "y":
+						subprocess.run(cmd, shell = True)
+					else:
+						continue
+				elif cmd == "whoami":
+					print("you are ", userss)
+				elif cmd == "cmdsfrl --version":
+					print("cmdsfrl 1.50")
+				elif cmd == "read":
+					reads = input("file name: ")
+					try:
+						with open(reads, "r") as file:
+							print(file.read())
+					except FileNotFoundError:
+						print("file not found")
+					except (OSError, UnicodeDecodeError):
+						print("can't read that file")
+				elif cmd == "run_python":
+					readpy = input("file name :")
+					try:
+						subprocess.run(["python", readpy])
+					except FileNotFoundError:
+						print("file not found")
+				else:
+					subprocess.run(cmd, shell = True)
+		elif pilih == "11":
+			print("conecting to frl-store")
+			time.sleep(0.5)
+			store()
+		elif pilih == "12":
+			os.makedirs(apps_dir, exist_ok=True)
+			files = sorted(f for f in os.listdir(apps_dir) if f.endswith(".frl"))
+			if not files:
+				print("no apps yet, download some from the store (11)")
+			else:
+				for number, app in enumerate(files, 1):
+					print(f"{number}={app}")
+				choice = input("app: ").strip()
+				if choice.isdigit() and 1 <= int(choice) <= len(files):
+					try:
+						frl_lang.run_file(os.path.join(apps_dir, files[int(choice) - 1]), {})
+					except ValueError as e:
+						print("Error:", e)
+				else:
+					print("not an app")
+		elif pilih == "0":
+			print("closing...")
+			time.sleep(2)
+			print("closed")
+			break
+		elif pilih == "cmdsfrl":
+			print("###########      ###               ###   ######  ######  ######  #########   #")
+			print("#                #  #              # #   #     # #       #       #       #   #")
+			print("#                #   #            #  #   #     #  #      #       #       #   #")
+			print("#                #    #          #   #   #     #   #     ######  #      #    #")
+			print("#                #     #        #    #   #     #    #    #       #######     #")
+			print("#                #      #      #     #   #     #     ##  #       ##          #")
+			print("#                #       #    #      #   #     #      #  #       # #         #")
+			print("#                #        #  #       #   #     #     #   #       #  #        #")
+			print("###########      #         ##        #   #####    # #    #       #   #       ######## V.1.50")
+		elif pilih == "whoami":
+			nama = config.get("name")
+			print("you are", nama)
+		elif pilih == "Time_Travel":
+			os.system("clear")
+			while True:
+				print("____________")
+				print("|cmdsfrl 1.0|")
+				print("_____________")
+				print("")
+				print("1=update")
+				print("2=python")
+				print("3=go back to the future")
+				old = input("cmdsfrl ->")
+				if old == "1":
+					subprocess.run(["pkg", "update"])
+					subprocess.run(["pkg", "upgrade", "-y"])
+				elif old == "2":
+					subprocess.run("python")
+				elif old == "3":
+					break
+				else:
+					print("code error")
+				if old != "3":
+					input("press enter to go back to the menu")
+					os.system("clear")
+		elif pilih == "":
+			continue
+		else:
+			print("code error")
+		if pilih != "4" and pilih != "0":
+			input("\nPress enter to go back to the menu")
+
+if __name__ == "__main__":
+	menu()
+#hi type cmdsfrl for a secreeet
